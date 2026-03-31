@@ -22,4 +22,11 @@ public class ProductService {
     public List<Product> listProducts() {
         return productRepository.findAll();
     }
+    //updateQuantity() v0.2.0-SNAPSHOT
+    public Product updateQuantity(Long id, Integer newQuantity) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found: " + id));
+        product.setQuantity(newQuantity);
+        return productRepository.save(product);
+    }
 }
